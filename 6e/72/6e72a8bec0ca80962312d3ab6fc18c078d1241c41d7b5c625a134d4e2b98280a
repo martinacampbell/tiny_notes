@@ -255,7 +255,7 @@
 
 - Read unfiltered Evidence record pages directly from the retained ID order while preserving totals and missing links.
 
-- Reuse link totals across pages of the same retained Evidence summary.
+- Reuse link totals across unfiltered Evidence summary pages until the session’s retained records change.
 
 - Preserve whether the REA server is enabled in Pi when setup refreshes its configuration. Doctor explains how to enable a disabled server in Pi. [#19692](https://github.com/morluto/rea/issues/19692).
 
@@ -447,6 +447,8 @@
 - Run both nightly reverse tools mutation sweeps on Linux ARM64.
 - Reuse cached npm metadata when verifying a package install with optional dependencies omitted.
 - Keep the macOS ARM64 npm download cache scoped to the current lockfile.
+
+- Run the affected tests on macOS for test-only pull requests, keeping both full Apple verification jobs for broader changes.
 - Run the Windows CI application typecheck with four CPUs and the scripts check with two.
 - Run the reverse tools coverage and mutation preflight job on Linux ARM64.
 
@@ -456,6 +458,7 @@
 
 - Build and verify source-owned conformance fixtures once per CI run as part of reconstruction readiness.
 
+- Skip duplicate npm audits on portable test shards that use the same platform as the package build.
 - Limit Windows cross-build checkouts for OpenCode, Cutter and Ghidra to the files needed to build their native artifacts.
 - Build the Windows OpenCode test package once through npm's packaging hook.
 
